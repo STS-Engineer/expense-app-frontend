@@ -1,0 +1,21 @@
+@import './fonts.css';
+@import './tailwind.css';
+@import './theme.css';
+/* ===== App background (expense pages) ===== */
+.app-expense-bg {
+  min-height: 100vh;
+  background-image: url("/src/app/components/assets/expense-bg.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Optional overlay for readability */
+.app-expense-bg::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(4px);
+  z-index: -1;
+}
