@@ -180,15 +180,12 @@ export const AddExpenseModal: React.FC<AddExpenseModalProps> = ({ open, onClose,
             <div className="space-y-2">
               <Label htmlFor="paymentType">Payment Type *</Label>
               <Select value={paymentType} onValueChange={setPaymentType} required>
-                <SelectTrigger id="paymentType">
-                  <SelectValue placeholder="Select payment type" />
+                <SelectTrigger>
+                  <SelectValue placeholder="Select payment" />
                 </SelectTrigger>
                 <SelectContent>
-                  {reference.payment_types.map((p) => (
-                    <SelectItem key={p} value={p}>
-                      {p}
-                    </SelectItem>
-                  ))}
+                  <SelectItem value="Card">Card</SelectItem>
+                  <SelectItem value="Off card">Off card</SelectItem>
                 </SelectContent>
               </Select>
             </div>

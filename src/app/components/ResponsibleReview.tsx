@@ -68,14 +68,19 @@ export const ResponsibleReview: React.FC = () => {
     <div className="max-w-5xl mx-auto p-6 space-y-6">
       <h1 className="text-2xl font-bold">Expense Report Approval</h1>
 
-      {/* HEADER */}
+      {/* ================= HEADER ================= */}
       <div className="border rounded p-4 space-y-2">
-        <p><strong>Concerned person:</strong> {report.concerned_person}</p>
-        <p><strong>Department:</strong> {report.plant_department}</p>
+        <p>
+          <strong>Concerned person:</strong> {report.concerned_person}
+        </p>
+        <p>
+          <strong>Department:</strong> {report.plant_department}
+        </p>
         <p>
           <strong>Period:</strong> {report.date_start} → {report.date_end}
         </p>
-        <p className="text-xl font-bold">
+
+        <p className="text-xl font-bold mt-2">
           Total: {report.total_amount_eur.toFixed(2)} EUR
         </p>
 
@@ -87,7 +92,7 @@ export const ResponsibleReview: React.FC = () => {
         </a>
       </div>
 
-      {/* ITEMS */}
+      {/* ================= ITEMS ================= */}
       <div className="space-y-6">
         {report.items.map((item: any) => (
           <div key={item.id} className="border rounded p-4 space-y-3">
@@ -106,11 +111,42 @@ export const ResponsibleReview: React.FC = () => {
             </div>
 
             {item.attachments.map((a: any) => (
-              <div key={a.id} className="border rounded p-3 bg-gray-50 space-y-2">
+              <div
+                key={a.id}
+                className="border rounded p-3 bg-gray-50 space-y-3"
+              >
                 <p className="text-sm font-medium">
-                  📎 {a.filename} — OCR: {a.ocr_status}
+                  📎 {a.filename}
                 </p>
 
+                {/* ===== AI BUSINESS SUMMARY ===== */}
+                {a.ui_summary && (
+                  <div className="bg-blue-50 border border-blue-200 rounded p-3 text-sm space-y-1">
+                    <p className="font-semibold text-blue-900">
+                      {a.ui_summary.title}
+                    </p>
+
+                    {a.ui_summary.explanation && (
+                      <p className="text-blue-800">
+                        {a.ui_summary.explanation}
+                      </p>
+                    )}
+
+                    {a.ui_summary.amount && (
+                      <p className="text-blue-900 font-medium">
+                        Detected amount: {a.ui_summary.amount}
+                      </p>
+                    )}
+
+                    {a.ui_summary.confidence && (
+                      <p className="text-xs italic text-blue-700">
+                        Confidence level: {a.ui_summary.confidence}
+                      </p>
+                    )}
+                  </div>
+                )}
+
+                {/* ===== VIEW ATTACHMENT ===== */}
                 <a
                   href={`${API_BASE}${a.view_url}`}
                   target="_blank"
@@ -119,50 +155,13 @@ export const ResponsibleReview: React.FC = () => {
                 >
                   View attachment
                 </a>
-
-                {a.ocr_json?.ui_summary && (
-                  <div className="bg-blue-50 p-2 rounded text-sm">
-                    <p><strong>OCR summary:</strong></p>
-                    {a.ocr_json.ui_summary.name && (
-                      <p>Name: {a.ocr_json.ui_summary.name}</p>
-                    )}
-                    {a.ocr_json.ui_summary.summary && (
-                      <p>Summary: {a.ocr_json.ui_summary.summary}</p>
-                    )}
-                    {a.ocr_json.ui_summary.amount && (
-                      <p>Amount: {a.ocr_json.ui_summary.amount}</p>
-                    )}
-                  </div>
-                )}
-
-                {a.ocr_text && (
-                  <details className="text-sm">
-                    <summary className="cursor-pointer font-medium">
-                      Raw OCR text
-                    </summary>
-                    <pre className="mt-2 whitespace-pre-wrap text-xs bg-white p-2 border rounded">
-                      {a.ocr_text}
-                    </pre>
-                  </details>
-                )}
-
-                {a.ocr_json && (
-                  <details className="text-sm">
-                    <summary className="cursor-pointer font-medium">
-                      Full LLM output (JSON)
-                    </summary>
-                    <pre className="mt-2 whitespace-pre-wrap text-xs bg-white p-2 border rounded">
-                      {JSON.stringify(a.ocr_json, null, 2)}
-                    </pre>
-                  </details>
-                )}
               </div>
             ))}
           </div>
         ))}
       </div>
 
-      {/* DECISION */}
+      {/* ================= DECISION ================= */}
       <div className="border-t pt-4 space-y-4">
         <textarea
           placeholder="Comment (required if rejecting)"
